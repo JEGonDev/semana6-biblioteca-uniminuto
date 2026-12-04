@@ -25,6 +25,29 @@
 
   <div id="mensaje"></div>
 
+  <hr>
+
+  <h2>Listado de Préstamos Registrados</h2>
+
+  <table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Estudiante</th>
+        <th>Título del Libro</th>
+        <th>Fecha de Préstamo</th>
+        <th>Fecha de Devolución</th>
+      </tr>
+    </thead>
+    <tbody id="listaPrestamos">
+      <!-- Los registros se cargan dinámicamente desde conexion.js -->
+    </tbody>
+  </table>
+
+  <br>
+  <button type="button" onclick="listarPrestamos()">Actualizar listado</button>
+  <br>
+
   <script src="conexion.js"></script>
 </body>
 </html>

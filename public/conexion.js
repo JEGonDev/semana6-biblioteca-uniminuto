@@ -21,10 +21,11 @@ function registrarPrestamo() {
   })
   .then(response => response.json())
   .then(result => {
-    // Mostrar un mensaje de éxito o error al usuario
     const mensajeDiv = document.getElementById("mensaje");
     if (result.success) {
       mensajeDiv.textContent = "Préstamo registrado exitosamente.";
+      document.getElementById("prestamoForm").reset();
+      listarPrestamos(); // Actualiza la tabla con el nuevo registro
     } else {
       mensajeDiv.textContent = "Error al registrar el préstamo.";
     }
@@ -33,3 +34,48 @@ function registrarPrestamo() {
     console.error('Error:', error);
   });
 }
+
+function listarPrestamos() {
+  fetch('/api/prestamos')
+    .then(response => response.json())
+    .then(result => {
+      const tbody = document.getElementById("listaPrestamos");
+      tbody.textContent = ""; // Limpia filas anteriores de forma segura
+
+      if (!result.success || !result.data || result.data.length === 0) {
+        const filaVacia = document.createElement("tr");
+        const celdaVacia = document.createElement("td");
+        celdaVacia.colSpan = 5;
+        celdaVacia.textContent = "No hay préstamos registrados.";
+        filaVacia.appendChild(celdaVacia);
+        tbody.appendChild(filaVacia);
+        return;
+      }
+
+      result.data.forEach(prestamo => {
+        const fila = document.createElement("tr");
+
+        const campos = [
+          prestamo.id,
+          prestamo.nombre,
+          prestamo.titulo,
+          prestamo.fecha_prestamo,
+          prestamo.fecha_devolucion
+        ];
+
+        campos.forEach(valor => {
+          const celda = document.createElement("td");
+          celda.textContent = valor;
+          fila.appendChild(celda);
+        });
+
+        tbody.appendChild(fila);
+      });
+    })
+    .catch(error => {
+      console.error('Error al listar préstamos:', error);
+    });
+}
+
+// Carga los registros automáticamente al abrir la página
+document.addEventListener("DOMContentLoaded", listarPrestamos);

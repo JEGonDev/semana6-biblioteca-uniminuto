@@ -48,6 +48,20 @@ app.post('/api/registrar_prestamo', (req, res) => {
   });
 });
 
+// Ruta GET de la API para listar todos los préstamos registrados
+app.get('/api/prestamos', (req, res) => {
+  const sql = "SELECT id, nombre, titulo, DATE_FORMAT(fecha_prestamo, '%Y-%m-%d') AS fecha_prestamo, DATE_FORMAT(fecha_devolucion, '%Y-%m-%d') AS fecha_devolucion FROM prestamos ORDER BY id DESC";
+
+  db.query(sql, (err, results) => {
+    if (err) {
+      console.error('Error al consultar los préstamos:', err);
+      res.status(500).json({ success: false, message: 'Error al consultar los préstamos' });
+    } else {
+      res.status(200).json({ success: true, data: results });
+    }
+  });
+});
+
 app.listen(port, () => {
   console.log(`Servidor en ejecución en http://localhost:${port}`);
 });
